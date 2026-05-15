@@ -1,40 +1,33 @@
-﻿@using GestaoDeEquipamentosWeb.ConsoleApp.ModuloFabricante
+﻿@{
+    Layout = "_Layout";
+    ViewBag.Titulo = "Edição de Fabricante";
+}
+
+@using GestaoDeEquipamentosWeb.ConsoleApp.ModuloFabricante
 
 @model Fabricante;
 
-<h1>Gestão de Equipamentos</h1>
-
-<hr>
-    <a href="/">Início</a> -
-    <a href="/Fabricante/Listar">Controle de Fabricantes</a> -
-    <a href="/Equipamento/Listar">Controle de Equipamentos</a> -
-    <a href="/Chamado/Listar">Controle de Chamados</a> -
-    <a href="https://www.academiadoprogramador.net" target="_blank">Academia do Programador</a>
-<hr>
-
-<h2>Edição de Fabricante</h2>
-
-<form action="/Fabricante/Editar/@Model.Id" method="post">
-    <div>
+<form class="formulario" action="/Fabricante/Editar/@Model.Id" method="post">
+    <div class="formulario-campo">
         <label>Nome</label>
         <br>
         <input type="text" name="Nome" value="@Model.Nome">
     </div>
 
-    <div>
+    <div class="formulario-campo">
         <label>Email</label>
         <br>
         <input type="email" name="Email" value="@Model.Email">
     </div>
 
-    <div>
+    <div class="formulario-campo">
         <label>Telefone</label>
         <br>
         <input type="text" name="Telefone" value="@Model.Telefone">
     </div>
 
-    <hr>
-
-    <a href="/Fabricante/Listar">Voltar</a> 
-    <button type="submit">Confirmar</button>
+    <div class="formulario-acoes">
+        <a href="/Fabricante/Listar">Voltar</a> 
+        <button type="submit">Confirmar</button>
+    </div>
 </form>
