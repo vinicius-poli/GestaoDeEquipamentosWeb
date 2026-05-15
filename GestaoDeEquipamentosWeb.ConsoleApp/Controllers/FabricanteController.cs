@@ -15,8 +15,7 @@ public class FabricanteController : Controller
         ContextoJson contexto = new ContextoJson();
         contexto.Carregar();
 
-        repositorioFabricante =
-            new RepositorioFabricanteEmArquivo(contexto);
+        repositorioFabricante = new RepositorioFabricanteEmArquivo(contexto);
     }
 
     [HttpGet]
