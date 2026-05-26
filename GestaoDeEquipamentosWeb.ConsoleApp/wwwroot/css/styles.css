@@ -66,6 +66,30 @@ nav {
     color: rgb(235, 224, 75);
 }
 
+.filtros-listagem {
+    display: flex;
+    gap: 10px;
+
+    margin: 18px 8px;
+}
+
+.filtros-listagem a {
+    border: 1px solid rgba(88, 41, 14, 0.45);
+    border-radius: 100vmax;
+    color: rgb(88, 41, 14);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 22px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.filtros-listagem a.ativo {
+    background-color: rgb(88, 41, 14);
+    color: white;
+}
+
+
 .registros {
     width: 100%;
     min-width: 720px;

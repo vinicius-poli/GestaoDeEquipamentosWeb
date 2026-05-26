@@ -6,9 +6,11 @@ using GestaoDeEquipamentosWeb.ConsoleApp.ModuloEquipamento;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
+namespace GestaoDeEquipamentosWeb.ConsoleApp.Controllers;
+
 public class ChamadoController : Controller
 {
-    private readonly IRepositorio<Chamado> repositorioChamado;
+    private readonly IRepositorioChamado repositorioChamado;
     private readonly IRepositorio<Equipamento> repositorioEquipamento;
 
     public ChamadoController()
@@ -21,9 +23,20 @@ public class ChamadoController : Controller
     }
 
     [HttpGet]
-    public ActionResult Listar()
+    public ActionResult Listar(string? status)
     {
-        List<Chamado> chamados = repositorioChamado.SelecionarTodos();
+        string? statusSelecionado = status?.ToLower();
+
+        List<Chamado> chamados;
+
+        if (statusSelecionado == "em-aberto")
+            chamados = repositorioChamado.Filtrar(chamado => !chamado.EstaConcluido);
+
+        else if (statusSelecionado == "concluidos")
+            chamados = repositorioChamado.Filtrar(chamado => chamado.EstaConcluido);
+
+        else
+            chamados = repositorioChamado.SelecionarTodos();
 
         List<ListarChamadoViewModel> visualizarChamados = new List<ListarChamadoViewModel>();
 
@@ -40,6 +53,8 @@ public class ChamadoController : Controller
 
             visualizarChamados.Add(listarChamadoVm);
         }
+
+        ViewBag.StatusSelecionado = statusSelecionado;
 
         return View(visualizarChamados);
     }
@@ -98,7 +113,8 @@ public class ChamadoController : Controller
             chamado.Id,
             chamado.Titulo,
             chamado.Descricao,
-            chamado.Equipamento.Id
+            chamado.Equipamento.Id,
+            chamado.EstaConcluido
         );
 
         ViewBag.Equipamentos = CarregarEquipamentos();
@@ -130,6 +146,7 @@ public class ChamadoController : Controller
         Chamado chamadoAtualizado = new Chamado(
             editarVm.Titulo,
             equipamento!,
+            editarVm.EstaConcluido,
             editarVm.Descricao
         );
 
